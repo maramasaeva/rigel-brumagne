@@ -1,6 +1,4 @@
 :root {
-    --light-blue: #dbeaf8;
-    --mint: #d6f1e4;
     --white: #ffffff;
     --dark-blue: #1d2b53;
     --anthracite: #36393d;
@@ -39,40 +37,18 @@ a:hover {
     text-decoration-thickness: 2px;
 }
 
-/* Background: light blue, mint and white flowing into each other, fixed behind everything. */
+/* Background: drawn by backdrop.js, fixed behind everything. */
 
 .backdrop {
     position: fixed;
     inset: 0;
     z-index: -1;
     overflow: hidden;
-    background:
-        radial-gradient(75% 60% at 85% 15%, rgba(214, 241, 228, 0.95) 0%, rgba(214, 241, 228, 0) 70%),
-        radial-gradient(70% 65% at 10% 90%, rgba(219, 234, 248, 0.95) 0%, rgba(219, 234, 248, 0) 70%),
-        radial-gradient(45% 40% at 40% 45%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 70%),
-        linear-gradient(165deg, var(--light-blue) 0%, var(--white) 38%, var(--mint) 70%, var(--light-blue) 100%);
+    background: #f2f2f3;
 }
 
-/* Kelp: tall silvery strands that sway slowly from the bottom. */
-
-.kelp {
-    position: absolute;
-    bottom: -6vh;
-    transform-origin: 50% 100%;
-    animation: kelp-sway var(--duration, 18s) ease-in-out var(--delay, 0s) infinite alternate;
-    will-change: transform;
-}
-
-.kelp svg {
+.backdrop svg {
     display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-}
-
-@keyframes kelp-sway {
-    from { transform: rotate(calc(var(--sway, 1deg) * -1)) skewX(var(--bend, 1.5deg)); }
-    to { transform: rotate(var(--sway, 1deg)) skewX(calc(var(--bend, 1.5deg) * -1)); }
 }
 
 /* Left column: stays put while the right side scrolls. */
@@ -225,7 +201,6 @@ a:hover {
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
-    .kelp { animation: none; }
 }
 
 /* Access request form for private albums. */
@@ -336,6 +311,5 @@ a:hover {
     .visual.v3 { width: 90%; margin-left: 4%; margin-top: 0; }
     .visual.size-s, .visual.portrait { width: 70%; }
     .text.t1, .text.t2 { margin-left: 0; }
-    .kelp:nth-child(even) { display: none; }
     .block { margin-bottom: 2.5rem; }
 }
