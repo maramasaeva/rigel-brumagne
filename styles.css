@@ -1,91 +1,320 @@
+:root {
+    --mint: #d3e8dc;
+    --light-blue: #d2e2ec;
+    --cloud: #dcdfe2;
+    --ecru: #efe9da;
+    --white: #fbfbf8;
+    --dark-blue: #1d2b53;
+    --anthracite: #36393d;
+    --text: #000;
+
+    --side-width: 300px;
+    --gutter: 2.75rem;
+    --font: "Gaegu", "Times New Roman", Times, serif;
+}
+
 * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    line-height: 1.6;
-    color: #222;
-    background: #fafafa;
-}
-
-header {
-    position: sticky;
-    top: 0;
-    background: #fff;
-    border-bottom: 1px solid #eee;
-}
-
-nav {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 1rem 1.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-nav h1 {
-    font-size: 1.25rem;
-}
-
-nav ul {
-    list-style: none;
-    display: flex;
-    gap: 1.5rem;
+    margin: 0;
+    font-family: var(--font);
+    font-size: 1.125rem;
+    line-height: 1.45;
+    color: var(--text);
+    background: var(--white);
 }
 
 a {
-    color: #3355cc;
-    text-decoration: none;
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
 }
 
 a:hover {
-    text-decoration: underline;
+    text-decoration-thickness: 2px;
 }
 
-main {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
+/* Background: soft washes of colour with tiny dark accents, fixed behind everything. */
+
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        url("assets/accents.svg") center / cover no-repeat,
+        radial-gradient(60% 55% at 12% 18%, var(--mint) 0%, transparent 70%),
+        radial-gradient(55% 50% at 88% 12%, var(--light-blue) 0%, transparent 70%),
+        radial-gradient(60% 60% at 75% 85%, var(--ecru) 0%, transparent 70%),
+        radial-gradient(50% 50% at 20% 90%, var(--cloud) 0%, transparent 70%),
+        radial-gradient(40% 40% at 50% 50%, var(--white) 0%, transparent 80%),
+        var(--white);
 }
 
-section {
-    padding: 4rem 0;
-}
+/* Left column: stays put while the right side scrolls. */
 
-section h2 {
-    margin-bottom: 1rem;
-}
-
-#hero h2 {
-    font-size: 2.5rem;
-}
-
-.project-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.5rem;
-}
-
-.project-card {
-    background: #fff;
-    border: 1px solid #eee;
-    border-radius: 8px;
-    padding: 1.5rem;
-}
-
-.contact-links {
+.side {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--side-width);
+    padding: var(--gutter);
     display: flex;
-    gap: 1.5rem;
-    margin-top: 1rem;
+    flex-direction: column;
+    overflow-y: auto;
 }
 
-footer {
-    text-align: center;
-    padding: 2rem;
-    color: #777;
-    font-size: 0.9rem;
+.name {
+    margin: 0 0 3rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.name a {
+    text-decoration: none;
+}
+
+.menu,
+.links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+}
+
+.menu .overview-link {
+    margin-bottom: 1.25rem;
+}
+
+.menu a[aria-current="page"] {
+    text-decoration-thickness: 2px;
+    font-weight: 700;
+}
+
+.links {
+    margin-top: auto;
+    padding-top: 3rem;
+}
+
+/* Right column: the scrolling stream of photos and text. */
+
+.stream {
+    margin-left: var(--side-width);
+    padding: var(--gutter) var(--gutter) 30vh;
+    max-width: 1100px;
+    outline: none;
+}
+
+.block {
+    position: relative;
+    margin: 0 0 4.5rem;
+}
+
+.block img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Gentle irregularity: widths and left edges vary in a repeating rhythm. */
+
+.visual.v0 { width: 78%; margin-left: 0; }
+.visual.v1 { width: 62%; margin-left: 24%; }
+.visual.v2 { width: 86%; margin-left: 5%; }
+.visual.v3 { width: 58%; margin-left: 13%; margin-top: -2rem; }
+.visual.v4 { width: 70%; margin-left: 28%; }
+.visual.v5 { width: 82%; margin-left: 2%; }
+
+.visual.size-s { width: 44%; }
+.visual.size-l { width: 96%; margin-left: 0; }
+.visual.portrait { width: 42%; }
+
+.caption {
+    margin-top: 0.4rem;
+    font-size: 1rem;
+}
+
+.text {
+    max-width: 34em;
+}
+
+.text.t1 { margin-left: 8%; }
+.text.t2 { margin-left: 30%; }
+
+.text p {
+    margin: 0 0 1em;
+}
+
+.heading {
+    margin: 6rem 0 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.stream > .heading:first-child,
+.stream > .text:first-child + .heading {
+    margin-top: 0;
+}
+
+/* Slideshow: click the right part for next, the left part for previous. */
+
+.slideshow {
+    padding: 0;
+    border: 0;
+    background: none;
+    width: 100%;
+    display: block;
+    cursor: e-resize;
+    font: inherit;
+    color: inherit;
+}
+
+.slideshow.at-left {
+    cursor: w-resize;
+}
+
+.slideshow img {
+    transition: opacity 0.25s ease;
+}
+
+.slideshow-count {
+    margin-top: 0.4rem;
+    font-size: 1rem;
+}
+
+/* Scroll-in movement. */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.in {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* Access request form for private albums. */
+
+.request {
+    max-width: 26em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.request label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.request input,
+.request textarea {
+    font: inherit;
+    color: var(--text);
+    padding: 0.45rem 0.6rem;
+    border: 1px solid var(--anthracite);
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.request textarea {
+    min-height: 5.5em;
+    resize: vertical;
+}
+
+.request button {
+    align-self: flex-start;
+    font: inherit;
+    font-weight: 700;
+    padding: 0.4rem 1.1rem;
+    border: 1px solid var(--dark-blue);
+    background: var(--dark-blue);
+    color: var(--white);
+    cursor: pointer;
+}
+
+.request button:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.request .hp {
+    position: absolute;
+    left: -9999px;
+}
+
+.request-status {
+    margin: 0;
+    min-height: 1.45em;
+}
+
+.embed iframe,
+.embed video,
+.visual video {
+    display: block;
+    width: 100%;
+    border: 0;
+}
+
+/* Small screens: the left column becomes a header, photos go (almost) full width. */
+
+@media (max-width: 800px) {
+    :root {
+        --gutter: 1.25rem;
+    }
+
+    .side {
+        position: static;
+        width: auto;
+        padding-bottom: 1rem;
+    }
+
+    .name {
+        margin-bottom: 1.25rem;
+    }
+
+    .menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.2rem 1rem;
+    }
+
+    .menu .overview-link {
+        margin-bottom: 0;
+    }
+
+    .links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.2rem 1rem;
+        padding-top: 1rem;
+    }
+
+    .stream {
+        margin-left: 0;
+        padding-top: 1.5rem;
+    }
+
+    .visual.v0, .visual.v2, .visual.v5, .visual.size-l { width: 100%; margin-left: 0; }
+    .visual.v1, .visual.v4 { width: 88%; margin-left: 12%; }
+    .visual.v3 { width: 90%; margin-left: 4%; margin-top: 0; }
+    .visual.size-s, .visual.portrait { width: 70%; }
+    .text.t1, .text.t2 { margin-left: 0; }
+    .block { margin-bottom: 2.5rem; }
 }
