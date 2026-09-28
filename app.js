@@ -53,7 +53,7 @@
   const photo = (src, alt) => el("img", { src, alt: alt || "", loading: "lazy", decoding: "async" });
 
   const withLink = (block, content) =>
-    block.link ? el("a", { href: block.link, "aria-label": block.caption || null }, content) : content;
+    block.link ? el("a", { href: block.link, "aria-label": block.caption || block.alt || null }, content) : content;
 
   const caption = (block) => {
     if (!block.caption) return null;
