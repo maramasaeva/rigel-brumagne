@@ -5,6 +5,10 @@
     --text: #000;
 
     --side-width: 360px;
+    --notes-width: 13rem;
+    --notes-gap: 1.5rem;
+    /* Image column: as wide as fits beside the menu and the notes, up to 1000px. */
+    --images-width: clamp(480px, calc(100vw - var(--side-width) - var(--notes-width) - var(--notes-gap) - 2 * var(--gutter)), 1000px);
     --gutter: 2.75rem;
     --font: "Gaegu", "Times New Roman", Times, serif;
 }
@@ -51,6 +55,49 @@ a:hover {
     display: block;
 }
 
+/* Trace drawing: right half of the page, scrolls with the content and
+   repeats vertically. Zoom and offsets are variables; on localhost
+   trace-tuner.js adds sliders. */
+
+body {
+    position: relative;
+}
+
+.trace {
+    --trace-zoom: 1.58;  /* 1 = fits the right half */
+    --trace-x: -556px;   /* + moves right */
+    --trace-y: -143px;   /* + moves down */
+    --trace-opacity: 0.68;
+    position: absolute;
+    inset: 0;
+    z-index: 2;          /* above the photos, below the menu and notes */
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.trace::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(50% + var(--trace-x));
+    width: calc(50vw * var(--trace-zoom));
+    background-image: url("images/trace-rigel.png");
+    background-repeat: repeat-y;
+    background-size: 100% auto;
+    /* The tile is trimmed at the top; shift it back so the placement is unchanged. */
+    background-position: 0 calc(var(--trace-y) + var(--trace-trim) * 50vw * var(--trace-zoom) / var(--trace-src-width));
+    opacity: var(--trace-opacity);
+}
+
+@media (max-width: 800px) {
+    .trace::before {
+        left: var(--trace-x);
+        width: calc(100vw * var(--trace-zoom));
+        background-position: 0 calc(var(--trace-y) + var(--trace-trim) * 100vw * var(--trace-zoom) / var(--trace-src-width));
+    }
+}
+
 /* Left column: stays put while the right side scrolls. */
 
 .side {
@@ -63,6 +110,7 @@ a:hover {
     display: flex;
     flex-direction: column;
     overflow-y: auto;
+    z-index: 4;
 }
 
 .name {
@@ -102,14 +150,44 @@ a:hover {
 /* Right column: the scrolling stream of photos and text. */
 
 .stream {
-    margin-left: var(--side-width);
-    padding: var(--gutter) var(--gutter) 30vh;
-    max-width: 1100px;
+    /* Two columns: the images (centred in the window, never under the menu)
+       and a notes column to their right for captions and intro text. */
+    display: grid;
+    grid-template-columns: var(--images-width) var(--notes-width);
+    column-gap: var(--notes-gap);
+    align-content: start;
+    margin-left: max(var(--side-width), calc((100vw - var(--images-width)) / 2));
+    padding: var(--gutter) var(--gutter) 30vh 0;
     outline: none;
+}
+
+.visual {
+    z-index: 1;
+}
+
+/* Hovering a photo lifts it above the trace and brings it to full opacity.
+   (Set on the image itself; the figure's own opacity is used by the scroll-in.) */
+.visual:hover {
+    z-index: 3;
+}
+
+@media (hover: hover) {
+    .visual img,
+    .visual video {
+        opacity: 0.75;
+        transition: opacity 0.25s ease;
+    }
+
+    .visual:hover img,
+    .visual:hover video {
+        opacity: 1;
+    }
 }
 
 .block {
     position: relative;
+    grid-column: 1;
+    grid-row: var(--row);
     margin: 0 0 4.5rem;
 }
 
@@ -119,33 +197,48 @@ a:hover {
     height: auto;
 }
 
-/* Gentle irregularity: widths and left edges vary in a repeating rhythm. */
+/* Notes: text that belongs to the images but is not part of the images column. */
 
-.visual.v0 { width: 78%; margin-left: 0; }
-.visual.v1 { width: 62%; margin-left: 24%; }
-.visual.v2 { width: 86%; margin-left: 5%; }
-.visual.v3 { width: 58%; margin-left: 13%; margin-top: -2rem; }
-.visual.v4 { width: 70%; margin-left: 28%; }
-.visual.v5 { width: 82%; margin-left: 2%; }
-
-.visual.size-s { width: 44%; }
-.visual.size-l { width: 96%; margin-left: 0; }
-.visual.portrait { width: 42%; }
-
-.caption {
-    margin-top: 0.4rem;
+.note {
+    position: relative;
+    z-index: 3;
+    grid-column: 2;
+    grid-row: var(--row);
+    margin: 0 0 4.5rem;
     font-size: 1rem;
 }
 
-.text {
-    max-width: 34em;
+.note.lead {
+    align-self: start;
 }
 
-.text.t1 { margin-left: 8%; }
-.text.t2 { margin-left: 30%; }
+.note.cap {
+    align-self: end;
+}
 
-.text p {
+.note p {
     margin: 0 0 1em;
+}
+
+.note p:last-child {
+    margin-bottom: 0;
+}
+
+/* Gentle irregularity: widths and left edges vary in a repeating rhythm. */
+
+.visual.v0 { width: 90%; margin-left: 0; }
+.visual.v1 { width: 74%; margin-left: 16%; }
+.visual.v2 { width: 96%; margin-left: 2%; }
+.visual.v3 { width: 70%; margin-left: 10%; margin-top: -2rem; }
+.visual.v4 { width: 82%; margin-left: 14%; }
+.visual.v5 { width: 92%; margin-left: 4%; }
+
+.visual.size-s { width: 54%; }
+.visual.size-l { width: 100%; margin-left: 0; }
+.visual.portrait { width: 52%; }
+
+.caption {
+    font-size: 1rem;
 }
 
 .heading {
@@ -154,8 +247,7 @@ a:hover {
     font-weight: 700;
 }
 
-.stream > .heading:first-child,
-.stream > .text:first-child + .heading {
+.stream > .heading:first-child {
     margin-top: 0;
 }
 
@@ -302,14 +394,30 @@ a:hover {
     }
 
     .stream {
+        display: block;
         margin-left: 0;
-        padding-top: 1.5rem;
+        padding: 1.5rem var(--gutter) 30vh;
+    }
+
+    .note {
+        margin-bottom: 1.25rem;
     }
 
     .visual.v0, .visual.v2, .visual.v5, .visual.size-l { width: 100%; margin-left: 0; }
     .visual.v1, .visual.v4 { width: 88%; margin-left: 12%; }
     .visual.v3 { width: 90%; margin-left: 4%; margin-top: 0; }
     .visual.size-s, .visual.portrait { width: 70%; }
-    .text.t1, .text.t2 { margin-left: 0; }
     .block { margin-bottom: 2.5rem; }
+}
+
+/* Photo placement chosen with the image tuner (desktop only).
+   x is a share of the photo's own width, y is in px, w a share of the image column. */
+@media (min-width: 801px) {
+    .stream[data-page="overview"] figure.visual:nth-of-type(1) { translate: 2.2% 104px; width: 87.1%; }
+    .stream[data-page="overview"] figure.visual:nth-of-type(2) { translate: 51.6% 138px; width: 54%; }
+    .stream[data-page="overview"] figure.visual:nth-of-type(3) { translate: -18% 201px; width: 70.7%; }
+    .stream[data-page="overview"] figure.visual:nth-of-type(4) { translate: 122.2% 18px; width: 52%; }
+    .stream[data-page="overview"] figure.visual:nth-of-type(5) { translate: -41.4% -433px; width: 88.5%; }
+    .stream[data-page="overview"] figure.visual:nth-of-type(6) { translate: 59.2% -277px; width: 70.2%; }
+    .stream[data-page="overview"] figure.visual:nth-of-type(7) { translate: -37.7% -948px; width: 52%; }
 }

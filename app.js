@@ -55,10 +55,9 @@
   const withLink = (block, content) =>
     block.link ? el("a", { href: block.link, "aria-label": block.caption || block.alt || null }, content) : content;
 
-  const caption = (block) => {
-    if (!block.caption) return null;
-    return el("div", { class: "caption" }, block.link ? el("a", { href: block.link, text: block.caption }) : block.caption);
-  };
+  // Captions live in the notes column, beside the image, not inside the image column.
+  const captionNote = (block) =>
+    el("div", { class: "note cap caption reveal" }, block.link ? el("a", { href: block.link, text: block.caption }) : block.caption);
 
   const slideshow = (block, wrapper) => {
     let index = 0;
@@ -92,8 +91,7 @@
     show(0);
     markPortrait(image, wrapper);
 
-    const footer = el("div", { class: "caption-row" }, [count, caption(block)]);
-    return [button, footer];
+    return [button, count];
   };
 
   const requestForm = (album) => {
@@ -156,41 +154,53 @@
     return form;
   };
 
-  const renderBlock = (block, counters, page) => {
+  // Returns the nodes for one block. Text blocks are held back in ctx.pending and
+  // shown in the notes column beside the next image (same grid row).
+  const renderBlock = (block, ctx, page) => {
     const visual = ["photo", "slideshow", "video", "embed"].includes(block.type);
+    const inRow = (node, row) => {
+      node.style.setProperty("--row", row);
+      return node;
+    };
 
-    if (block.type === "heading") return el("h2", { class: "block heading reveal", text: block.text });
-
-    if (block.type === "text") {
-      const variant = counters.text++ % 3;
-      return el("div", { class: `block text t${variant} reveal`, html: block.html });
+    if (block.type === "heading") {
+      return [inRow(el("h2", { class: "block heading reveal", text: block.text }), ++ctx.row)];
     }
 
-    if (block.type === "request") return el("div", { class: "block reveal" }, requestForm(page));
+    if (block.type === "text") {
+      ctx.pending.push(el("div", { class: "note lead reveal", html: block.html }));
+      return [];
+    }
 
-    if (!visual) return null;
+    if (block.type === "request") {
+      return [inRow(el("div", { class: "block reveal" }, requestForm(page)), ++ctx.row)];
+    }
 
-    const variant = counters.visual++ % 6;
+    if (!visual) return [];
+
+    const row = ++ctx.row;
+    const variant = ctx.visual++ % 6;
     const classes = ["block", "visual", `v${variant}`, "reveal"];
     if (block.size) classes.push(`size-${block.size}`);
-    const wrapper = el("figure", { class: classes.join(" ") });
+    const wrapper = inRow(el("figure", { class: classes.join(" ") }), row);
 
     if (block.type === "photo") {
       const image = photo(block.src, block.alt);
       markPortrait(image, wrapper);
       wrapper.append(withLink(block, image));
-      wrapper.append(caption(block) || "");
     } else if (block.type === "slideshow") {
       wrapper.append(...slideshow(block, wrapper));
     } else if (block.type === "video") {
       wrapper.append(el("video", { src: block.src, poster: block.poster, controls: "", playsinline: "", preload: "metadata" }));
-      wrapper.append(caption(block) || "");
     } else if (block.type === "embed") {
       wrapper.classList.add("embed");
       wrapper.append(el("div", { html: block.html }));
-      wrapper.append(caption(block) || "");
     }
-    return wrapper;
+
+    const lead = ctx.pending.splice(0).map((node) => inRow(node, row));
+    const nodes = [...lead, wrapper];
+    if (block.caption) nodes.push(inRow(captionNote(block), row));
+    return nodes;
   };
 
   // ---- Pages -------------------------------------------------------------
@@ -215,13 +225,18 @@
     const page = album || site.overview;
 
     stream.replaceChildren();
-    const counters = { visual: 0, text: 0 };
-    for (const block of page.blocks) {
-      const node = renderBlock(block, counters, page);
-      if (!node) continue;
+    stream.dataset.page = album ? album.slug : "overview";
+    const ctx = { visual: 0, row: 0, pending: [] };
+    const add = (node) => {
       stream.append(node);
       if (observer) observer.observe(node);
       else node.classList.add("in");
+    };
+    for (const block of page.blocks) renderBlock(block, ctx, page).forEach(add);
+    // Text with no image after it still gets a row of its own.
+    for (const node of ctx.pending) {
+      node.style.setProperty("--row", ++ctx.row);
+      add(node);
     }
 
     for (const link of menu.querySelectorAll("a")) {
