@@ -172,15 +172,29 @@ body {
 }
 
 @media (hover: hover) {
-    .visual img,
-    .visual video {
-        opacity: 0.75;
-        transition: opacity 0.25s ease;
+    /* Hover away: fade back to 70% over 3.5s. Hover in: fade to 100% over 1.5s.
+       (figure.visual is more specific than the slideshow's own 0.25s transition.) */
+    figure.visual img,
+    figure.visual video {
+        opacity: 0.7;
+        transition: opacity 3.5s ease;
     }
 
-    .visual:hover img,
-    .visual:hover video {
+    figure.visual:hover img,
+    figure.visual:hover video {
         opacity: 1;
+        transition: opacity 1.5s ease;
+    }
+
+    /* Keep the photo above the trace while it fades out; otherwise the trace
+       covers it the instant the cursor leaves and the fade is hidden.
+       (The opacity/transform entries keep the scroll-in animation.) */
+    figure.visual.reveal {
+        transition: opacity 0.8s ease, transform 0.8s ease, z-index 0s linear 3.5s;
+    }
+
+    figure.visual.reveal:hover {
+        transition: opacity 0.8s ease, transform 0.8s ease, z-index 0s linear 0s;
     }
 }
 
@@ -420,4 +434,47 @@ body {
     .stream[data-page="overview"] figure.visual:nth-of-type(5) { translate: -41.4% -433px; width: 88.5%; }
     .stream[data-page="overview"] figure.visual:nth-of-type(6) { translate: 59.2% -277px; width: 70.2%; }
     .stream[data-page="overview"] figure.visual:nth-of-type(7) { translate: -37.7% -948px; width: 52%; }
+}
+
+/* Photo buttons: a click opens the photo large (see the lightbox in app.js). */
+
+.zoom {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: zoom-in;
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4vmin;
+    background: rgba(0, 0, 0, 0.75);
+    cursor: zoom-out;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.lightbox.open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.25s ease;
+}
+
+.lightbox img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
 }

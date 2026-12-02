@@ -52,8 +52,34 @@
 
   const photo = (src, alt) => el("img", { src, alt: alt || "", loading: "lazy", decoding: "async" });
 
-  const withLink = (block, content) =>
-    block.link ? el("a", { href: block.link, "aria-label": block.caption || block.alt || null }, content) : content;
+  // Clicking a photo shows it large over a slightly darkened page; click or Esc closes it.
+  const lightbox = (() => {
+    const image = el("img", { alt: "" });
+    const box = el("div", { class: "lightbox", role: "dialog", "aria-modal": "true", "aria-label": "Photo" }, image);
+    let opener = null;
+
+    const close = () => {
+      box.classList.remove("open");
+      document.removeEventListener("keydown", onKey);
+      if (opener) opener.focus({ preventScroll: true });
+    };
+    const onKey = (event) => {
+      if (event.key === "Escape") close();
+    };
+
+    box.addEventListener("click", close);
+    box.addEventListener("wheel", (event) => event.preventDefault(), { passive: false });
+    box.addEventListener("touchmove", (event) => event.preventDefault(), { passive: false });
+    document.body.append(box);
+
+    return (src, alt, from) => {
+      opener = from;
+      image.src = src;
+      image.alt = alt || "";
+      box.classList.add("open");
+      document.addEventListener("keydown", onKey);
+    };
+  })();
 
   // Captions live in the notes column, beside the image, not inside the image column.
   const captionNote = (block) =>
@@ -187,7 +213,13 @@
     if (block.type === "photo") {
       const image = photo(block.src, block.alt);
       markPortrait(image, wrapper);
-      wrapper.append(withLink(block, image));
+      const zoom = el(
+        "button",
+        { type: "button", class: "zoom", "aria-label": `View larger${block.alt ? ": " + block.alt : ""}` },
+        image
+      );
+      zoom.addEventListener("click", () => lightbox(block.src, block.alt, zoom));
+      wrapper.append(zoom);
     } else if (block.type === "slideshow") {
       wrapper.append(...slideshow(block, wrapper));
     } else if (block.type === "video") {
