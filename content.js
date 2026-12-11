@@ -19,7 +19,7 @@ const imgs = (album, from, to) => {
 const photos = (album, from, to) => imgs(album, from, to).map((src) => ({ type: "photo", src }));
 
 window.SITE = {
-  name: "Rigel Brumagne",
+  name: "SHARTMCfART",
   email: "myriasterr@gmail.com",
 
   links: [
