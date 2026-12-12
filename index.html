@@ -4,28 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rigel Brumagne</title>
-    <meta name="description" content="Photography by Rigel Brumagne">
+    <meta name="description" content="Photography and music by Rigel Brumagne">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="trace-meta.css">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="home.css">
 </head>
-<body>
+<body data-page="home">
     <div class="backdrop" aria-hidden="true"></div>
-    <div class="trace" aria-hidden="true"></div>
 
     <aside class="side">
-        <h1 class="name"><a href="#/"></a></h1>
-        <nav class="menu" aria-label="Albums"></nav>
+        <h1 class="name"><a href="index.html"></a></h1>
         <nav class="links" aria-label="Elsewhere"></nav>
     </aside>
 
-    <main class="stream" tabindex="-1"></main>
+    <main class="home">
+        <div class="description"></div>
+        <nav class="choices" aria-label="Sections">
+            <a href="music.html">Music</a>
+            <a href="photography.html">Photography</a>
+        </nav>
+    </main>
 
     <script src="backdrop.js"></script>
     <script src="content.js"></script>
-    <script src="app.js"></script>
-    <script src="image-tuner.js"></script>
+    <script src="page.js"></script>
 </body>
 </html>

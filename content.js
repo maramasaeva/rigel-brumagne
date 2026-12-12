@@ -19,7 +19,7 @@ const imgs = (album, from, to) => {
 const photos = (album, from, to) => imgs(album, from, to).map((src) => ({ type: "photo", src }));
 
 window.SITE = {
-  name: "SHARTMCfART",
+  name: "Rigel B",
   email: "myriasterr@gmail.com",
 
   links: [
@@ -29,18 +29,17 @@ window.SITE = {
     { label: "E-mail", href: "mailto:myriasterr@gmail.com" },
   ],
 
+  // Shown on the main page (index.html).
+  description: `<p>I'm Rigel Brumagne, a photographer and musician.
+    [Placeholder: education, e.g. "I studied … at … in …".]</p>
+    <p>My photography moves between still life, texture and live music:
+    the slow surfaces of plants, water and fabric, and the fast light of
+    concerts and festivals such as Sonic City, MOMO and De Roma.
+    Alongside photography I make music, which you can find on Bandcamp.</p>`,
+
   overview: {
     title: "Overview",
     blocks: [
-      {
-        type: "text",
-        html: `<p>I'm Rigel Brumagne, a photographer and musician.
-          [Placeholder: education, e.g. "I studied … at … in …".]</p>
-          <p>My photography moves between still life, texture and live music:
-          the slow surfaces of plants, water and fabric, and the fast light of
-          concerts and festivals such as Sonic City, MOMO and De Roma.
-          Alongside photography I make music, which you can find on Bandcamp.</p>`,
-      },
       { type: "photo", src: img("natex", 4), link: "#/natex", alt: "Na:Tex" },
       { type: "photo", src: img("margins", 19), link: "#/margins", alt: "Margins", size: "s" },
       {

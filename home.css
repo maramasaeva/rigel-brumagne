@@ -1,0 +1,45 @@
+/* Main page (index.html). Builds on styles.css. */
+
+.home {
+    position: relative;
+    z-index: 3;
+    min-height: 100vh;
+    margin-left: var(--side-width);
+    padding: var(--gutter) var(--gutter) 10vh 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.description {
+    max-width: 36rem;
+    font-size: 1.25rem;
+}
+
+.description p {
+    margin: 0 0 1em;
+}
+
+.choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 3rem;
+    margin-top: 2.5rem;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+@media (max-width: 800px) {
+    .home {
+        min-height: 0;
+        margin-left: 0;
+        padding: 1.5rem var(--gutter) 10vh;
+        justify-content: flex-start;
+    }
+
+    .choices {
+        font-size: 2rem;
+        gap: 0.5rem 2rem;
+    }
+}

@@ -1,0 +1,24 @@
+/* Music page (music.html). Builds on styles.css: same layout, backdrop and
+   trace placement as the photography page, with a different trace drawing. */
+
+.trace {
+    /* Rows cut off the top of images/trace-violin.png (see tools/trim-trace.py).
+       The source width (2940) is the same as the photography trace. */
+    --trace-trim: 11;
+}
+
+.trace::before {
+    background-image: url("images/trace-violin.png");
+}
+
+/* Empty for now: room for the album covers, and enough height that the page
+   scrolls and the trace repeats like on the photography page. */
+.stream {
+    min-height: 300vh;
+}
+
+@media (max-width: 800px) {
+    .stream {
+        min-height: 250vh;
+    }
+}
