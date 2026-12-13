@@ -55,9 +55,7 @@ a:hover {
     display: block;
 }
 
-/* Trace drawing: right half of the page, scrolls with the content and
-   repeats vertically. Zoom and offsets are variables; on localhost
-   trace-tuner.js adds sliders. */
+/* Trace drawing: right half of the page, scrolls with the content. */
 
 body {
     position: relative;
@@ -209,6 +207,8 @@ body {
     display: block;
     width: 100%;
     height: auto;
+    object-fit: contain;
+    object-position: center;
 }
 
 /* Notes: text that belongs to the images but is not part of the images column. */
@@ -249,7 +249,6 @@ body {
 
 .visual.size-s { width: 54%; }
 .visual.size-l { width: 100%; margin-left: 0; }
-.visual.portrait { width: 52%; }
 
 .caption {
     font-size: 1rem;
@@ -420,20 +419,19 @@ body {
     .visual.v0, .visual.v2, .visual.v5, .visual.size-l { width: 100%; margin-left: 0; }
     .visual.v1, .visual.v4 { width: 88%; margin-left: 12%; }
     .visual.v3 { width: 90%; margin-left: 4%; margin-top: 0; }
-    .visual.size-s, .visual.portrait { width: 70%; }
+    .visual.size-s { width: 70%; }
     .block { margin-bottom: 2.5rem; }
 }
 
-/* Photo placement chosen with the image tuner (desktop only).
-   x is a share of the photo's own width, y is in px, w a share of the image column. */
+/* Overview photo placement (desktop). */
 @media (min-width: 801px) {
-    .stream[data-page="overview"] figure.visual:nth-of-type(1) { translate: 0.7% 110px; width: 87.1%; }
-    .stream[data-page="overview"] figure.visual:nth-of-type(2) { translate: 49.3% 161px; width: 57.3%; }
-    .stream[data-page="overview"] figure.visual:nth-of-type(3) { translate: -13.9% 164px; width: 73.9%; }
-    .stream[data-page="overview"] figure.visual:nth-of-type(4) { translate: 123.3% -62px; width: 55.7%; }
-    .stream[data-page="overview"] figure.visual:nth-of-type(5) { translate: -36.3% -387px; width: 88.5%; }
-    .stream[data-page="overview"] figure.visual:nth-of-type(6) { translate: 76.2% -318px; width: 70.2%; }
-    .stream[data-page="overview"] figure.visual:nth-of-type(7) { translate: -13.7% -784px; width: 52%; }
+    .stream[data-page="overview"] figure.visual:nth-of-type(1) { translate: 0.7% 110px; }
+    .stream[data-page="overview"] figure.visual:nth-of-type(2) { translate: 49.3% 161px; }
+    .stream[data-page="overview"] figure.visual:nth-of-type(3) { translate: -13.9% 164px; }
+    .stream[data-page="overview"] figure.visual:nth-of-type(4) { translate: 123.3% -62px; }
+    .stream[data-page="overview"] figure.visual:nth-of-type(5) { translate: -36.3% -387px; }
+    .stream[data-page="overview"] figure.visual:nth-of-type(6) { translate: 76.2% -318px; }
+    .stream[data-page="overview"] figure.visual:nth-of-type(7) { translate: -13.7% -784px; }
 }
 
 /* Photo buttons: a click opens the photo large (see the lightbox in app.js). */

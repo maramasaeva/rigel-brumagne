@@ -31,7 +31,7 @@
     }
   }
 
-  // Music page: the album covers, two per row.
+  // Music page: the album covers, stacked on the right.
   const albums = document.querySelector(".albums");
   if (albums) {
     for (const album of site.music) {

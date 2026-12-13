@@ -1,0 +1,53 @@
+/* Photography page (photography.html). Rigel figure, two copies, then the page ends. */
+
+body {
+    --trace-zoom: 2.14;
+    --trace-x: -675px;
+    --trace-y: -288px;
+    --trace-opacity: 0.76;
+    /* images/trace-rigel.png is 2940×3548 (trimmed from trace rigel.png). */
+    --trace-src-height: 3548;
+    --trace-tile-height: calc(
+        var(--trace-src-height) / var(--trace-src-width) * 50vw * var(--trace-zoom)
+    );
+    --trace-page-height: calc(
+        var(--trace-y)
+            + var(--trace-trim) * 50vw * var(--trace-zoom) / var(--trace-src-width)
+            + 2 * var(--trace-tile-height)
+    );
+}
+
+.trace {
+    --trace-zoom: 2.14;
+    --trace-x: -675px;
+    --trace-y: -288px;
+    --trace-opacity: 0.76;
+    bottom: auto;
+    height: var(--trace-page-height);
+    overflow: hidden;
+}
+
+.trace::before {
+    background-image: url("images/trace-rigel.png");
+    bottom: auto;
+    height: 100%;
+}
+
+.stream {
+    min-height: var(--trace-page-height);
+    padding-bottom: var(--gutter);
+    overflow: visible;
+}
+
+@media (max-width: 800px) {
+    body {
+        --trace-tile-height: calc(
+            var(--trace-src-height) / var(--trace-src-width) * 100vw * var(--trace-zoom)
+        );
+        --trace-page-height: calc(
+            var(--trace-y)
+                + var(--trace-trim) * 100vw * var(--trace-zoom) / var(--trace-src-width)
+                + 2 * var(--trace-tile-height)
+        );
+    }
+}

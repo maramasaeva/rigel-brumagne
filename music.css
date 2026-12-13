@@ -1,50 +1,69 @@
 /* Music page (music.html). Builds on styles.css: same layout, backdrop and
    trace placement as the photography page, with a different trace drawing. */
 
-.trace {
-    /* Rows cut off the top of images/trace-violin.png (see tools/trim-trace.py).
-       The source width (2940) is the same as the photography trace. */
+body {
     --trace-trim: 11;
+    --trace-zoom: 1.86;
+    --trace-x: -743px;
+    --trace-y: 3px;
+    --trace-opacity: 0.68;
+    /* images/trace-violin.png is 2940×3873; one on-screen tile of it. */
+    --trace-src-height: 3873;
+    --trace-tile-height: calc(
+        var(--trace-y) + var(--trace-src-height) / var(--trace-src-width) * 50vw * var(--trace-zoom)
+    );
+}
+
+.trace {
+    --trace-trim: 11;
+    --trace-zoom: 1.86;
+    --trace-x: -743px;
+    --trace-y: 3px;
+    --trace-opacity: 0.68;
+    bottom: auto;
+    height: var(--trace-tile-height);
 }
 
 .trace::before {
     background-image: url("images/trace-violin.png");
+    background-repeat: no-repeat;
+    bottom: auto;
+    height: 100%;
 }
 
-/* Enough height that the page scrolls and the trace repeats like on the
-   photography page. */
 .stream {
-    min-height: 300vh;
+    min-height: var(--trace-tile-height);
+    padding-bottom: var(--gutter);
 }
 
-/* Albums: a 2 x 2 grid in the middle of the page, in front of the trace.
-   Each cover can be nudged with the tuner (see music-tuner.js): --album-t moves
-   it (cqw = 1% of the grid's width), --album-w resizes it. */
+/* Albums: one column on the right, hanging into the trace, evenly spaced
+   from top to bottom of the single violin. Cover + title stay one unit. */
 .albums {
-    --album-gap: 2.5rem;
-    --album-title-size: 1.35rem;
+    --album-title-size: 1.4rem;
+    --album-w: 43.3cqw;
+    --album-shift: 37.5cqw;
     grid-column: 1;
     position: relative;
     z-index: 3;
     container-type: inline-size;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: var(--album-gap);
-    margin-top: 8vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    min-height: calc(var(--trace-tile-height) - var(--gutter) * 2);
+    margin-top: 0;
 }
 
-/* A fixed-size cell per album, so moving or resizing one never shifts the others. */
 .album-cell {
     position: relative;
-    height: calc((100cqw - var(--album-gap)) / 2 + 4.5rem);
+    flex: 0 0 auto;
+    width: auto;
+    margin-right: calc(-1 * var(--album-shift));
 }
 
 .album {
-    position: absolute;
-    top: 0;
-    left: 0;
     margin: 0;
-    width: var(--album-w, 100%);
+    width: var(--album-w);
     translate: var(--album-t, 0 0);
 }
 
@@ -52,25 +71,32 @@
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
+    object-position: center;
 }
 
 .album figcaption {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
     margin-top: 0.6rem;
-    font-size: var(--album-title-size);
+    font-size: var(--title-size, var(--album-title-size));
     font-weight: 700;
     line-height: 1.2;
 }
 
 @media (max-width: 800px) {
-    .stream {
-        min-height: 250vh;
+    body {
+        --trace-tile-height: calc(
+            var(--trace-y) + var(--trace-src-height) / var(--trace-src-width) * 100vw * var(--trace-zoom)
+        );
     }
 
     .albums {
-        --album-gap: 1.25rem;
         --album-title-size: 1.1rem;
-        margin-top: 2vh;
+        --album-shift: 0cqw;
+        min-height: calc(var(--trace-tile-height) - var(--gutter) * 2);
+        margin-top: 0;
     }
 }

@@ -39,10 +39,10 @@ window.SITE = {
 
   // Albums on the music page (music.html). Covers are loaded from Bandcamp.
   music: [
-    { title: "Assemblages", cover: "https://f4.bcbits.com/img/a1346184710_10.jpg", href: "https://myrlia.bandcamp.com/album/assemblages" },
-    { title: "Unglowing", cover: "https://f4.bcbits.com/img/a3938701192_10.jpg", href: "https://myrlia.bandcamp.com/album/unglowing" },
-    { title: "Astringent, Ever Expanding", cover: "https://f4.bcbits.com/img/a0004655940_10.jpg", href: "https://myrlia.bandcamp.com/album/astringent-ever-expanding" },
-    { title: "Aegis Amicitiae", cover: "https://f4.bcbits.com/img/a3213159782_10.jpg", href: "https://myrlia.bandcamp.com/album/aegis-amicitiae" },
+    { title: "Assemblages (2026)", cover: "https://f4.bcbits.com/img/a1346184710_10.jpg", href: "https://myrlia.bandcamp.com/album/assemblages" },
+    { title: "Unglowing (2025)", cover: "https://f4.bcbits.com/img/a3938701192_10.jpg", href: "https://myrlia.bandcamp.com/album/unglowing" },
+    { title: "Astringent, Ever Expanding (2025)", cover: "https://f4.bcbits.com/img/a0004655940_10.jpg", href: "https://myrlia.bandcamp.com/album/astringent-ever-expanding" },
+    { title: "Aegis Amicitiae (2024)", cover: "https://f4.bcbits.com/img/a3213159782_10.jpg", href: "https://myrlia.bandcamp.com/album/aegis-amicitiae" },
   ],
 
   overview: {
