@@ -11,14 +11,66 @@
     background-image: url("images/trace-violin.png");
 }
 
-/* Empty for now: room for the album covers, and enough height that the page
-   scrolls and the trace repeats like on the photography page. */
+/* Enough height that the page scrolls and the trace repeats like on the
+   photography page. */
 .stream {
     min-height: 300vh;
+}
+
+/* Albums: a 2 x 2 grid in the middle of the page, in front of the trace.
+   Each cover can be nudged with the tuner (see music-tuner.js): --album-t moves
+   it (cqw = 1% of the grid's width), --album-w resizes it. */
+.albums {
+    --album-gap: 2.5rem;
+    --album-title-size: 1.35rem;
+    grid-column: 1;
+    position: relative;
+    z-index: 3;
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--album-gap);
+    margin-top: 8vh;
+}
+
+/* A fixed-size cell per album, so moving or resizing one never shifts the others. */
+.album-cell {
+    position: relative;
+    height: calc((100cqw - var(--album-gap)) / 2 + 4.5rem);
+}
+
+.album {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+    width: var(--album-w, 100%);
+    translate: var(--album-t, 0 0);
+}
+
+.album img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.album figcaption {
+    margin-top: 0.6rem;
+    font-size: var(--album-title-size);
+    font-weight: 700;
+    line-height: 1.2;
 }
 
 @media (max-width: 800px) {
     .stream {
         min-height: 250vh;
+    }
+
+    .albums {
+        --album-gap: 1.25rem;
+        --album-title-size: 1.1rem;
+        margin-top: 2vh;
     }
 }

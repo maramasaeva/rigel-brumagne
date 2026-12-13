@@ -31,6 +31,27 @@
     }
   }
 
+  // Music page: the album covers, two per row.
+  const albums = document.querySelector(".albums");
+  if (albums) {
+    for (const album of site.music) {
+      const cell = document.createElement("div");
+      cell.className = "album-cell";
+      const figure = document.createElement("figure");
+      figure.className = "album";
+      const image = document.createElement("img");
+      image.src = album.cover;
+      image.alt = `${album.title}, cover`;
+      image.decoding = "async";
+      image.draggable = false;
+      const title = document.createElement("figcaption");
+      title.textContent = album.title;
+      figure.append(image, title);
+      cell.append(figure);
+      albums.append(cell);
+    }
+  }
+
   const label = body.dataset.title;
   document.title = label ? `${label} — ${site.name}` : site.name;
 })();

@@ -37,6 +37,14 @@ window.SITE = {
     concerts and festivals such as Sonic City, MOMO and De Roma.
     Alongside photography I make music, which you can find on Bandcamp.</p>`,
 
+  // Albums on the music page (music.html). Covers are loaded from Bandcamp.
+  music: [
+    { title: "Assemblages", cover: "https://f4.bcbits.com/img/a1346184710_10.jpg", href: "https://myrlia.bandcamp.com/album/assemblages" },
+    { title: "Unglowing", cover: "https://f4.bcbits.com/img/a3938701192_10.jpg", href: "https://myrlia.bandcamp.com/album/unglowing" },
+    { title: "Astringent, Ever Expanding", cover: "https://f4.bcbits.com/img/a0004655940_10.jpg", href: "https://myrlia.bandcamp.com/album/astringent-ever-expanding" },
+    { title: "Aegis Amicitiae", cover: "https://f4.bcbits.com/img/a3213159782_10.jpg", href: "https://myrlia.bandcamp.com/album/aegis-amicitiae" },
+  ],
+
   overview: {
     title: "Overview",
     blocks: [
